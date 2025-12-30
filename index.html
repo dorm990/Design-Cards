@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дизайн карточек | WB & Ozon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        :root {
+            --wb: #8b00ff;
+            --ozon: #005bff;
+            --dark: #1a1a1a;
+            --gray: #6c757d;
+        }
+
+        /* Красивый анимированный фон */
+        body {
+            background: linear-gradient(-45deg, #f8f9fa, #e9ecef, #dee2e6, #ced4da);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Анимация фона */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Декоративные элементы */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(139, 0, 255, 0.05), rgba(0, 91, 255, 0.05));
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        .shape:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 5s;
+        }
+
+        .shape:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Анимация появления */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animate-delay-1 { animation-delay: 0.2s; }
+        .animate-delay-2 { animation-delay: 0.4s; }
+        .animate-delay-3 { animation-delay: 0.6s; }
+
+        /* Шапка с анимацией */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--wb), var(--ozon));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Герой с анимацией */
+        .hero {
+            padding: 180px 0 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--wb), var(--ozon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: linear-gradient(135deg, var(--wb), var(--ozon));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(139, 0, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(139, 0, 255, 0.4);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::after {
+            left: 100%;
+        }
+
+        /* Галерея с анимацией */
+        .portfolio-section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--wb), var(--ozon));
+            border-radius: 2px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            border: 2px solid transparent;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            background: white;
+            color: var(--gray);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--wb), var(--ozon));
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139, 0, 255, 0.25);
+        }
+
+        .filter-btn:hover:not(.active) {
+            border-color: var(--wb);
+            color: var(--wb);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 35px;
+        }
+
+        .work-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            cursor: pointer;
+        }
+
+        .work-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .work-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .work-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .work-card:hover .work-image {
+            transform: scale(1.1);
+        }
+
+        .work-info {
+            padding: 25px;
+            background: white;
+            position: relative;
+        }
+
+        .work-title {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .work-category {
+            display: inline-block;
+            padding: 6px 15px;
+            background: linear-gradient(135deg, rgba(139, 0, 255, 0.1), rgba(0, 91, 255, 0.1));
+            color: var(--wb);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Индикатор кликабельности */
+        .work-card::after {
+            content: 'Нажмите для просмотра';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(139, 0, 255, 0.9);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .work-card:hover::after {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            animation: zoomIn 0.4s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-image {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .modal-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 30px 20px 20px;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .modal-platform {
+            display: inline-block;
+            padding: 5px 15px;
+            background: linear-gradient(135deg, var(--wb), var(--ozon));
+            border-radius: 20px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .modal-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 2001;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 2001;
+        }
+
+        .modal-nav:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .modal-prev {
+            left: 20px;
+        }
+
+        .modal-next {
+            right: 20px;
+        }
+
+        .modal-counter {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        /* Статистика с анимацией */
+        .stats-section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .stats-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .stats-subtitle {
+            color: var(--gray);
+            margin-bottom: 70px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 70px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 200px;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--wb), var(--ozon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            line-height: 1;
+        }
+
+        .stat-text {
+            color: var(--gray);
+            font-weight: 500;
+            text-align: center;
+            max-width: 200px;
+            font-size: 1.1rem;
+        }
+
+        /* Подвал */
+        footer {
+            background: linear-gradient(135deg, var(--dark), #2c3e50);
+            color: white;
+            padding: 100px 0 40px;
+            margin-top: 100px;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-bottom: 60px;
+        }
+
+        .footer-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--wb), var(--ozon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .footer-text {
+            color: #bbb;
+            margin-bottom: 25px;
+            max-width: 400px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #ddd;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 12px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .contact-link:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            transform: translateX(10px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                text-align: center;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .stats-grid {
+                gap: 40px;
+            }
+
+            .stat-item {
+                min-width: 150px;
+                padding: 25px;
+            }
+
+            .stat-number {
+                font-size: 2.8rem;
+            }
+
+            .hero {
+                padding: 150px 0 80px;
+            }
+
+            .modal-nav {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .modal-prev {
+                left: 10px;
+            }
+
+            .modal-next {
+                right: 10px;
+            }
+
+            .modal-close {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+
+            .modal-title {
+                font-size: 1.4rem;
+            }
+
+            .work-card::after {
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Анимированные фоновые фигуры -->
+    <div class="bg-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- Модальное окно -->
+    <div class="modal" id="imageModal">
+        <button class="modal-close" id="modalClose">&times;</button>
+        <button class="modal-nav modal-prev" id="modalPrev">‹</button>
+        <button class="modal-nav modal-next" id="modalNext">›</button>
+
+        <div class="modal-content">
+            <span class="modal-counter" id="modalCounter">1 / 6</span>
+            <img id="modalImage" class="modal-image" src="" alt="">
+            <div class="modal-info">
+                <h3 id="modalTitle" class="modal-title"></h3>
+                <div>
+                    <span id="modalPlatform" class="modal-platform"></span>
+                    <span id="modalCategory" class="modal-category"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Шапка -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo animate">
+                <div class="logo-icon">👤</div>
+                Design<span style="color: var(--wb);">Cards</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Герой -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="animate">Дизайн карточек для маркетплейсов</h1>
+            <p class="hero-subtitle animate animate-delay-1">Создаю продающие карточки товаров для Wildberries и Ozon. Каждая работа — это увеличение конверсии и вывод в топ.</p>
+            <a href="#portfolio" class="btn animate animate-delay-2">Смотреть работы</a>
+        </div>
+    </section>
+
+    <!-- Портфолио -->
+    <section id="portfolio" class="portfolio-section container">
+        <h2 class="section-title animate">Портфолио работ</h2>
+
+        <div class="filter-tabs">
+            <button class="filter-btn active animate animate-delay-1" data-filter="all">Все работы</button>
+            <button class="filter-btn animate animate-delay-2" data-filter="wb">Wildberries</button>
+            <button class="filter-btn animate animate-delay-3" data-filter="ozon">Ozon</button>
+        </div>
+
+        <div class="gallery" id="gallery">
+            <!-- Работы через JS -->
+        </div>
+    </section>
+
+    <!-- Статистика -->
+    <section class="stats-section container">
+        <h2 class="stats-title animate">В цифрах</h2>
+        <p class="stats-subtitle animate animate-delay-1">Результаты моих работ для клиентов</p>
+
+        <div class="stats-grid">
+            <div class="stat-item animate animate-delay-1">
+                <div class="stat-number">+47%</div>
+                <div class="stat-text">Средний рост конверсии</div>
+            </div>
+            <div class="stat-item animate animate-delay-2">
+                <div class="stat-number">124</div>
+                <div class="stat-text">Реализованных проектов</div>
+            </div>
+            <div class="stat-item animate animate-delay-3">
+                <div class="stat-number">98%</div>
+                <div class="stat-text">Довольных клиентов</div>
+            </div>
+            <div class="stat-item animate animate-delay-3">
+                <div class="stat-number">2 дня</div>
+                <div class="stat-text">Средний срок выполнения</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="animate">
+                    <h3 class="footer-title">Дизайн для маркетплейсов</h3>
+                    <p class="footer-text">Создаю продающие карточки товаров, которые выделяются среди конкурентов и увеличивают конверсию. Специализация — Wildberries и Ozon.</p>
+                </div>
+
+                <div class="animate animate-delay-1">
+                    <h3 class="footer-title">Контакты</h3>
+                    <div class="contact-links">
+                        <a href="https://t.me/infograficDesign2" class="contact-link" target="_blank">
+                            <i class="fab fa-telegram"></i> Telegram
+                        </a>
+                        <a href="https://t.me/dorm990" class="contact-link">
+                            <i class="fas fa-briefcase"></i> Заказать дизайн
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="copyright animate">
+                &copy; 2024 Дизайн карточек для Wildberries и Ozon | Все работы защищены
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const works = [
+            {
+                title: "Creatin",
+                image: "er.jpg",
+                platform: "wb",
+                category: "SportPit"
+            },
+            {
+                title: "MK-677",
+                image: "r.png",
+                platform: "ozon",
+                category: "SportPit"
+            },
+            {
+                title: "Jordan-2",
+                image: "tg.jpg",
+                platform: "wb",
+                category: "Sneakers"
+            },
+            {
+                title: "Air-Pods",
+                image: "t.png",
+                platform: "ozon",
+                category: "Headphones"
+            },
+            {
+                title: "Cable",
+                image: "d.jpg",
+                platform: "wb",
+                category: "Cable"
+            },
+            {
+                title: "Playstation 5",
+                image: "g.jpg",
+                platform: "ozon",
+                category: "Playstation"
+            }
+        ];
+
+        let currentWorks = [];
+        let currentIndex = 0;
+
+        function renderWorks(filter = 'all') {
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = '';
+
+            currentWorks = filter === 'all'
+                ? works
+                : works.filter(work => work.platform === filter);
+
+            currentWorks.forEach((work, index) => {
+                const workCard = document.createElement('div');
+                workCard.className = 'work-card';
+                workCard.style.animationDelay = `${index * 0.1}s`;
+                workCard.setAttribute('data-index', index);
+                workCard.innerHTML = `
+                    <img src="images/${work.image}" alt="${work.title}" class="work-image">
+                    <div class="work-info">
+                        <h3 class="work-title">${work.title}</h3>
+                        <div style="color: ${work.platform === 'wb' ? 'var(--wb)' : 'var(--ozon)'};
+                                     font-weight: 600;
+                                     font-size: 1.1rem;">
+                            ${work.platform === 'wb' ? 'Wildberries' : 'Ozon'}
+                        </div>
+                        <div class="work-category">${work.category}</div>
+                    </div>
+                `;
+
+                // Добавляем обработчик клика
+                workCard.addEventListener('click', () => openModal(index));
+
+                gallery.appendChild(workCard);
+
+                // Анимация появления карточек
+                setTimeout(() => {
+                    workCard.classList.add('visible');
+                }, 100 + index * 100);
+            });
+        }
+
+        // Функция открытия модального окна
+        function openModal(index) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalPlatform = document.getElementById('modalPlatform');
+            const modalCategory = document.getElementById('modalCategory');
+            const modalCounter = document.getElementById('modalCounter');
+
+            currentIndex = index;
+            updateModal();
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Блокируем скролл
+        }
+
+        // Функция обновления содержимого модального окна
+        function updateModal() {
+            if (currentWorks.length === 0) return;
+
+            const work = currentWorks[currentIndex];
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalPlatform = document.getElementById('modalPlatform');
+            const modalCategory = document.getElementById('modalCategory');
+            const modalCounter = document.getElementById('modalCounter');
+
+            modalImage.src = `images/${work.image}`;
+            modalImage.alt = work.title;
+            modalTitle.textContent = work.title;
+            modalPlatform.textContent = work.platform === 'wb' ? 'Wildberries' : 'Ozon';
+            modalPlatform.style.background = work.platform === 'wb'
+                ? 'linear-gradient(135deg, var(--wb), #6a00cc)'
+                : 'linear-gradient(135deg, var(--ozon), #0047cc)';
+            modalCategory.textContent = work.category;
+            modalCounter.textContent = `${currentIndex + 1} / ${currentWorks.length}`;
+        }
+
+        // Функция закрытия модального окна
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Восстанавливаем скролл
+        }
+
+        // Переход к следующему изображению
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % currentWorks.length;
+            updateModal();
+        }
+
+        // Переход к предыдущему изображению
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + currentWorks.length) % currentWorks.length;
+            updateModal();
+        }
+
+        // Закрытие по клику вне изображения
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Закрытие по Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowRight') nextImage();
+            if (e.key === 'ArrowLeft') prevImage();
+        });
+
+        // Навигация по модальному окну
+        document.getElementById('modalClose').addEventListener('click', closeModal);
+        document.getElementById('modalNext').addEventListener('click', nextImage);
+        document.getElementById('modalPrev').addEventListener('click', prevImage);
+
+        // Обработка фильтров
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderWorks(this.dataset.filter);
+                closeModal(); // Закрываем модальное окно при смене фильтра
+            });
+        });
+
+        // Анимация при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWorks();
+
+            // Наблюдаем за элементами
+            document.querySelectorAll('.animate').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
